@@ -2,6 +2,9 @@ import { useState } from 'react'
 import EnTeteSection from './EnTeteSection.jsx'
 import Apparition from './Apparition.jsx'
 
+// Adresse du formulaire sur Formspree : les messages arrivent par email.
+const FORMSPREE_URL = 'https://formspree.io/f/xgayvjrd'
+
 // Les moyens de contact directs.
 // Lien WhatsApp : indicatif 226 + numéro, sans + ni espaces.
 const coordonnees = [
@@ -14,18 +17,20 @@ export default function Contact({ t }) {
   // L'état du formulaire : ce que la personne a tapé dans chaque champ.
   const [champs, setChamps] = useState({ nom: '', email: '', message: '' })
   const [erreurs, setErreurs] = useState({})
-  const [envoye, setEnvoye] = useState(false)
+  // statut : 'repos' (rien en cours), 'envoi', 'succes' ou 'erreur'
+  const [statut, setStatut] = useState('repos')
 
   // Appelée à chaque frappe : on met à jour le champ modifié.
   function gererChangement(evenement) {
     const { name, value } = evenement.target
     setChamps({ ...champs, [name]: value })
     setErreurs({ ...erreurs, [name]: undefined })
-    setEnvoye(false)
+    if (statut !== 'envoi') setStatut('repos')
   }
 
-  // Appelée à l'envoi : on vérifie les champs avant d'accepter.
-  function gererEnvoi(evenement) {
+  // Appelée à l'envoi : on vérifie les champs, puis on envoie à Formspree.
+  // "async" permet d'attendre la réponse du serveur avec "await".
+  async function gererEnvoi(evenement) {
     evenement.preventDefault() // empêche le rechargement de la page
 
     const nouvellesErreurs = {}
@@ -34,11 +39,30 @@ export default function Contact({ t }) {
     if (champs.message.trim().length < 10) nouvellesErreurs.message = t.contact.erreurMessage
 
     setErreurs(nouvellesErreurs)
+    if (Object.keys(nouvellesErreurs).length > 0) return // on s'arrête s'il y a des erreurs
 
-    if (Object.keys(nouvellesErreurs).length === 0) {
-      // Plus tard : envoi réel avec Formspree ou EmailJS.
-      setEnvoye(true)
-      setChamps({ nom: '', email: '', message: '' })
+    setStatut('envoi')
+
+    try {
+      // fetch envoie une requête HTTP POST avec le message au format JSON.
+      const reponse = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          nom: champs.nom,
+          email: champs.email, // Formspree l'utilise comme adresse de réponse
+          message: champs.message,
+          _subject: `Portfolio : nouveau message de ${champs.nom}`,
+        }),
+      })
+
+      if (!reponse.ok) throw new Error(`Erreur ${reponse.status}`)
+
+      setStatut('succes')
+      setChamps({ nom: '', email: '', message: '' }) // on vide le formulaire
+    } catch {
+      // Pas de connexion, ou Formspree a refusé le message
+      setStatut('erreur')
     }
   }
 
@@ -85,8 +109,15 @@ export default function Contact({ t }) {
             {erreurs.message && <p className="champ__erreur">{erreurs.message}</p>}
           </div>
 
-          <button type="submit" className="bouton bouton--principal bouton--plein">{t.contact.envoyer}</button>
-          {envoye && <p className="formulaire__succes">{t.contact.succes}</p>}
+          <button type="submit" className="bouton bouton--principal bouton--plein" disabled={statut === 'envoi'}>
+            {statut === 'envoi' ? t.contact.envoiEnCours : t.contact.envoyer}
+          </button>
+
+          {/* aria-live : les lecteurs d'écran annoncent le message quand il apparaît */}
+          <div aria-live="polite">
+            {statut === 'succes' && <p className="formulaire__succes">{t.contact.succes}</p>}
+            {statut === 'erreur' && <p className="champ__erreur">{t.contact.erreurEnvoi}</p>}
+          </div>
         </form>
         </Apparition>
       </div>

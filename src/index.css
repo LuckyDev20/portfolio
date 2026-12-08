@@ -941,3 +941,12 @@ ul {
     scroll-behavior: auto;
   }
 }
+
+/* =========================================================
+   13. FORMULAIRE : bouton pendant l'envoi
+   ========================================================= */
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
