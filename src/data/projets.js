@@ -11,7 +11,7 @@ export const projets = [
       en: 'My bilingual, responsive personal website, built from mockup to deployment.',
     },
     technos: ['React', 'CSS', 'Vite'],
-    demo: '#',
+    demo: 'https://loukman-ouedraogo.vercel.app',
     code: 'https://github.com/LuckyDev20/portfolio',
   },
   {
