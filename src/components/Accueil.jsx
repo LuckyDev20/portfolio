@@ -2,6 +2,9 @@ import { useState } from 'react'
 import Apparition from './Apparition.jsx'
 import TexteDefilant from './TexteDefilant.jsx'
 
+// Passe à true quand le CV sera ajouté dans public/cv.pdf
+const CV_DISPONIBLE = false
+
 // Section d'accueil (le "hero") : la première chose que voit le visiteur.
 export default function Accueil({ t }) {
   // Si la photo n'existe pas encore (public/photo.jpg), on affiche les initiales.
@@ -30,13 +33,15 @@ export default function Accueil({ t }) {
           <div className="accueil__boutons">
             <a href="#projets" className="bouton bouton--principal">{t.accueil.voirProjets}</a>
             <a href="#contact" className="bouton bouton--secondaire">{t.accueil.contact}</a>
-            {/* Le CV sera ajouté dans public/cv.pdf */}
+            {/* Le bouton n'apparaît que si le CV est disponible */}
+            {CV_DISPONIBLE && (
             <a href="/cv.pdf" className="lien-cv" download>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12" />
               </svg>
               {t.accueil.cv}
             </a>
+            )}
           </div>
         </Apparition>
 

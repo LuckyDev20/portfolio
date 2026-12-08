@@ -1,9 +1,9 @@
 // Bouton rond fixé en bas à droite de l'écran.
-// ⚠️ Remplace 22600000000 par ton numéro (indicatif 226 + numéro, sans espaces).
+// Ouvre une discussion WhatsApp avec Loukman (indicatif 226 + numéro).
 export default function BoutonWhatsApp() {
   return (
     <a
-      href="https://wa.me/22600000000"
+      href="https://wa.me/22667709871"
       className="whatsapp"
       target="_blank"
       rel="noreferrer"

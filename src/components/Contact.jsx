@@ -3,10 +3,10 @@ import EnTeteSection from './EnTeteSection.jsx'
 import Apparition from './Apparition.jsx'
 
 // Les moyens de contact directs.
-// ⚠️ Remplace le numéro WhatsApp par le tien (format international, sans + ni espaces dans le lien).
+// Lien WhatsApp : indicatif 226 + numéro, sans + ni espaces.
 const coordonnees = [
   { libelle: 'Email', valeur: 'ouedraogoloukman54@gmail.com', lien: 'mailto:ouedraogoloukman54@gmail.com', icone: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7l9 6 9-6' },
-  { libelle: 'WhatsApp', valeur: '+226 XX XX XX XX', lien: 'https://wa.me/22600000000', icone: 'M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21' },
+  { libelle: 'WhatsApp', valeur: '+226 67 70 98 71', lien: 'https://wa.me/22667709871', icone: 'M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21' },
   { libelle: 'GitHub', valeur: 'github.com/LuckyDev20', lien: 'https://github.com/LuckyDev20', icone: 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21' },
 ]
 
