@@ -1,0 +1,78 @@
+// Tous les textes du site, en français et en anglais.
+// Pour changer un texte, on le modifie ici, pas dans les composants.
+export const traductions = {
+  fr: {
+    nav: { competences: 'Compétences', projets: 'Projets', contact: 'Contact', menu: 'Ouvrir le menu' },
+    accueil: {
+      dispo: 'Ouvert aux opportunités',
+      titres: ['Développeur web et mobile', 'Créateur d’interfaces React', 'Développeur d’applications mobiles'],
+      accroche:
+        'Je transforme vos idées en solutions concrètes, capables de vous rendre visible et de développer votre activité.',
+      voirProjets: 'Voir mes projets',
+      contact: 'Me contacter',
+      cv: 'Télécharger mon CV',
+    },
+    competences: { surtitre: 'Ce que je maîtrise', titre: 'Compétences' },
+    projets: {
+      surtitre: 'Mes réalisations',
+      titre: 'Projets',
+      intro: 'Chaque projet répond à un vrai besoin. Démo en ligne et code disponibles.',
+      apercu: 'Capture d’écran du projet',
+      demo: 'Voir la démo',
+      code: 'Voir le code',
+    },
+    contact: {
+      surtitre: 'Travaillons ensemble',
+      titre: 'Contact',
+      intro: 'Une offre d’emploi, un projet ou une question ? Écrivez-moi, je réponds rapidement.',
+      nom: 'Nom',
+      nomExemple: 'Votre nom',
+      email: 'Email',
+      message: 'Message',
+      messageExemple: 'Bonjour Loukman, je vous contacte au sujet de…',
+      envoyer: 'Envoyer le message',
+      erreurNom: 'Indiquez votre nom.',
+      erreurEmail: 'Indiquez une adresse email valide.',
+      erreurMessage: 'Écrivez un message d’au moins 10 caractères.',
+      succes: 'Merci ! Votre message est prêt. (Démo : l’envoi réel sera branché plus tard.)',
+    },
+    pied: { droits: 'Loukman Ouedraogo', signature: 'Conçu et développé de la maquette au code.' },
+  },
+  en: {
+    nav: { competences: 'Skills', projets: 'Projects', contact: 'Contact', menu: 'Open menu' },
+    accueil: {
+      dispo: 'Open to opportunities',
+      titres: ['Web and mobile developer', 'React interface builder', 'Mobile app developer'],
+      accroche:
+        'I turn your ideas into real solutions that make you visible and help your business grow.',
+      voirProjets: 'See my projects',
+      contact: 'Contact me',
+      cv: 'Download my resume',
+    },
+    competences: { surtitre: 'What I work with', titre: 'Skills' },
+    projets: {
+      surtitre: 'My work',
+      titre: 'Projects',
+      intro: 'Each project solves a real need. Live demo and source code available.',
+      apercu: 'Project screenshot',
+      demo: 'Live demo',
+      code: 'Source code',
+    },
+    contact: {
+      surtitre: 'Let’s work together',
+      titre: 'Contact',
+      intro: 'A job offer, a project or a question? Write to me, I reply quickly.',
+      nom: 'Name',
+      nomExemple: 'Your name',
+      email: 'Email',
+      message: 'Message',
+      messageExemple: 'Hello Loukman, I’m reaching out about…',
+      envoyer: 'Send message',
+      erreurNom: 'Please enter your name.',
+      erreurEmail: 'Please enter a valid email address.',
+      erreurMessage: 'Please write at least 10 characters.',
+      succes: 'Thank you! Your message is ready. (Demo: real sending will be added later.)',
+    },
+    pied: { droits: 'Loukman Ouedraogo', signature: 'Designed and built from mockup to code.' },
+  },
+}
