@@ -4,6 +4,23 @@
 // Le champ "image" est facultatif : sans image, la carte affiche un cadre neutre.
 export const projets = [
   {
+    id: 'e-tontine',
+    statut: { fr: 'En ligne', en: 'Live' },
+    titre: { fr: 'E-Tontine', en: 'E-Tontine' },
+    description: {
+      fr: 'Application mobile (PWA) pour gérer une tontine : cotisations, calendrier des tours, '
+        + 'paiements Orange Money confirmés par le bénéficiaire, pénalités et rappels automatiques. '
+        + 'Conçue avec de vrais utilisateurs au Burkina Faso.',
+      en: 'Mobile app (PWA) to run a rotating savings group: contributions, payout calendar, '
+        + 'Orange Money payments confirmed by the recipient, late fees and automatic reminders. '
+        + 'Built with real users in Burkina Faso.',
+    },
+    technos: ['React', 'Node.js', 'Express', 'PostgreSQL', 'PWA'],
+    image: '/projets/e-tontine.jpg',
+    demo: 'https://ebf-tontine.vercel.app',
+    code: 'https://github.com/LuckyDev20/tontine',
+  },
+  {
     id: 'portfolio',
     statut: { fr: 'En ligne', en: 'Live' },
     titre: { fr: 'Portfolio personnel', en: 'Personal portfolio' },
@@ -15,17 +32,5 @@ export const projets = [
     image: '/projets/portfolio.png', // capture d'écran, dans public/projets/
     demo: 'https://loukman-ouedraogo.vercel.app',
     code: 'https://github.com/LuckyDev20/portfolio',
-  },
-  {
-    id: 'tontine',
-    statut: { fr: 'Bientôt', en: 'Coming soon' },
-    titre: { fr: 'Gestion de tontine', en: 'Tontine manager' },
-    description: {
-      fr: 'Application pour gérer les membres, les cotisations et les tours de bénéficiaires.',
-      en: 'An app to manage members, contributions and payout rounds of a savings group.',
-    },
-    technos: ['React', 'Node.js', 'PostgreSQL'],
-    demo: '#',
-    code: '#',
   },
 ]
