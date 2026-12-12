@@ -2,8 +2,8 @@ import { useState } from 'react'
 import Apparition from './Apparition.jsx'
 import TexteDefilant from './TexteDefilant.jsx'
 
-// Passe à true quand le CV sera ajouté dans public/cv.pdf
-const CV_DISPONIBLE = false
+// Le CV est dans public/cv.pdf (exporté depuis la maquette du CV)
+const CV_DISPONIBLE = true
 
 // Section d'accueil (le "hero") : la première chose que voit le visiteur.
 export default function Accueil({ t }) {
